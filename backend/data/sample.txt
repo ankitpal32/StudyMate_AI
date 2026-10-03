@@ -1,0 +1,14 @@
+Polymorphism is an important concept in object-oriented programming.
+It allows objects of different classes to be treated through a common interface.
+
+Inheritance allows one class to acquire properties and methods from another class.
+It helps reduce code duplication and supports code reuse.
+
+Encapsulation is the process of wrapping data and methods together inside a class.
+It also helps control access to the internal state of an object.
+
+Abstraction focuses on hiding unnecessary implementation details.
+It shows the important features of an object while hiding the internal complexity.
+
+A class is a blueprint for creating objects.
+An object is an instance of a class.

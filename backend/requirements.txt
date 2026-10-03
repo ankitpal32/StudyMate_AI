@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+pydantic
+sentence-transformers
+numpy
+pymupdf
+chromadb
+google-genai
+python-dotenv

@@ -1,0 +1,118 @@
+/* ==========================================================================
+   STUDYMATE AI - GLOBAL DESIGN SYSTEM & STYLESHEET ENTRY
+   ========================================================================== */
+
+/* 1. Sub-Stylesheets Import (Must precede other rules per CSS specification) */
+@import "./styles/components.css";
+@import "./styles/landing.css";
+@import "./styles/dashboard.css";
+
+/* 2. Core Tokens & CSS Reset */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+:root {
+  --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  
+  /* Color Tokens */
+  --bg-page: #F7F7F3;
+  --bg-card: #FFFFFF;
+  --bg-subtle: #F0F0EA;
+  --bg-input: #FAFAF7;
+  
+  --dark-primary: #111111;
+  --dark-surface: #181818;
+  --dark-border: #E5E5DF;
+  --dark-muted: #6B6B6B;
+  
+  /* Brand Accent: StudyMate Lime */
+  --brand-lime: #D9FF3F;
+  --brand-lime-hover: #C8F028;
+  --brand-lime-light: rgba(217, 255, 63, 0.16);
+
+  /* Functional Colors */
+  --color-success: #16a34a;
+  --color-warning: #ea580c;
+  --color-danger: #dc2626;
+  
+  /* Borders & Shadows */
+  --border-subtle: #E5E5DF;
+  --border-card: #E5E5DF;
+  --shadow-subtle: 0 1px 4px rgba(17, 17, 17, 0.03);
+  --shadow-card: 0 4px 20px rgba(17, 17, 17, 0.04);
+  --shadow-elevated: 0 12px 36px rgba(17, 17, 17, 0.06);
+
+  /* Typography */
+  --text-main: #111111;
+  --text-muted: #6B6B6B;
+  --text-dim: #999992;
+
+  /* Transitions */
+  --tr-fast: 0.16s ease;
+  --tr-smooth: 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  font-family: var(--font-sans);
+  color: var(--text-main);
+  background-color: var(--bg-page);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+button, input, textarea, select {
+  font-family: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: transparent;
+  padding: 0;
+}
+
+/* Universal Accessible Focus States */
+button:focus-visible,
+a:focus-visible,
+[role="button"]:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid #111111;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.studymate-application-root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.section-container {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 28px;
+}
+
+/* 3. Accessibility - Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

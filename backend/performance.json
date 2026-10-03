@@ -1,0 +1,47 @@
+[
+    {
+        "topic": "PHP Variables",
+        "total_questions": 10,
+        "correct_answers": 5,
+        "wrong_answers": 5,
+        "score": 50
+    },
+    {
+        "topic": "PHP Arrays",
+        "total_questions": 10,
+        "correct_answers": 9,
+        "wrong_answers": 1,
+        "score": 90
+    },
+    {
+        "topic": "PHP Functions",
+        "total_questions": 10,
+        "correct_answers": 4,
+        "wrong_answers": 6,
+        "score": 40
+    },
+    {
+        "topic": "PHP Variables",
+        "total_questions": 5,
+        "correct_answers": 4,
+        "wrong_answers": 1,
+        "score": 80.0,
+        "date": "2026-10-03 14:51:44"
+    },
+    {
+        "topic": "PHP Variables",
+        "total_questions": 5,
+        "correct_answers": 4,
+        "wrong_answers": 1,
+        "score": 80.0,
+        "date": "2026-10-03 14:53:25"
+    },
+    {
+        "topic": "PHP Variables",
+        "total_questions": 3,
+        "correct_answers": 3,
+        "wrong_answers": 0,
+        "score": 100.0,
+        "date": "2026-10-03 14:55:02"
+    }
+]
