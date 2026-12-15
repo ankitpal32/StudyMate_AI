@@ -2,31 +2,186 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>StudyMate AI — AI-Powered Learning Assistant</title>
+
+    <!-- Primary SEO Metadata -->
+    <title>StudyMate AI — AI-Powered Learning Assistant for Notes & Revision</title>
     <meta
       name="description"
-      content="StudyMate AI helps students understand study material, create summaries, practice concepts, identify weak topics, and organize personalized revision plans."
+      content="StudyMate AI is an AI-powered study workspace that transforms course notes and PDFs into grounded answers, key concept summaries, practice MCQs, and 7-day revision plans."
     />
+    <meta
+      name="keywords"
+      content="StudyMate AI, AI study companion, RAG learning, student revision, PDF notes study, practice MCQs, flashcard generator, personalized study plan"
+    />
+    <meta name="author" content="StudyMate AI" />
     <meta name="theme-color" content="#d9ff3f" />
 
+    <!-- Canonical URL & Robots Directives -->
+    <link rel="canonical" href="https://studymate.ai/" />
+    <meta
+      name="robots"
+      content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"
+    />
+
+    <!-- Favicon & Touch Icons -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/favicon.svg" />
+
     <!-- Open Graph Metadata -->
-    <meta property="og:title" content="StudyMate AI — AI-Powered Learning Assistant" />
+    <meta property="og:site_name" content="StudyMate AI" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://studymate.ai/" />
+    <meta
+      property="og:title"
+      content="StudyMate AI — AI-Powered Learning Assistant for Notes & Revision"
+    />
     <meta
       property="og:description"
-      content="StudyMate AI helps students understand study material, create summaries, practice concepts, identify weak topics, and organize personalized revision plans."
+      content="StudyMate AI helps students understand course materials, create structured summaries, practice MCQs, and organize personalized revision schedules using RAG."
     />
-    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://studymate.ai/og-image.svg" />
+    <meta property="og:image:type" content="image/svg+xml" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="StudyMate AI - Grounded Learning Assistant Workspace"
+    />
 
+    <!-- Twitter Card Metadata -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="StudyMate AI — AI-Powered Learning Assistant"
+    />
+    <meta
+      name="twitter:description"
+      content="Turn your notes into a personalized AI study space with grounded Q&A, active recall quizzes, and revision roadmaps."
+    />
+    <meta name="twitter:image" content="https://studymate.ai/og-image.svg" />
+    <meta
+      name="twitter:image:alt"
+      content="StudyMate AI Learning Assistant Preview"
+    />
+
+    <!-- Fonts preconnect -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800;900&display=swap"
       rel="stylesheet"
     />
+
+    <!-- Schema.org Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://studymate.ai/#website",
+            "url": "https://studymate.ai/",
+            "name": "StudyMate AI",
+            "description": "AI-powered study companion using Retrieval-Augmented Generation to help students learn directly from course materials.",
+            "inLanguage": "en-US"
+          },
+          {
+            "@type": "WebApplication",
+            "@id": "https://studymate.ai/#software",
+            "name": "StudyMate AI",
+            "url": "https://studymate.ai/",
+            "applicationCategory": "EducationalApplication",
+            "operatingSystem": "All modern web browsers",
+            "description": "Educational AI study workspace providing document-grounded Q&A, key concept summaries, active recall MCQs, flashcards, and revision schedules.",
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            },
+            "browserRequirements": "Requires JavaScript enabled. Requires HTML5 compatible browser."
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://studymate.ai/#faq",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "What is StudyMate AI?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "StudyMate AI is a focused study workspace that lets students upload their course materials and use AI to ask questions, create structured summaries, generate practice MCQs, review flashcards, track quiz accuracy, and organize a 7-day revision plan."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How does it use my study materials?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "When you upload notes, StudyMate extracts readable text, breaks it into logical chunks, generates vector embeddings using Sentence Transformers, and stores them in ChromaDB. When you ask a question or generate a summary, relevant chunks are retrieved to ground the answer in your actual notes."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Which document formats are supported?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "The application supports PDF (.pdf), Microsoft Word (.docx), plain text (.txt), and Markdown (.md) files up to 10 MB each. Scanned, image-only PDFs without an embedded OCR text layer are not supported."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I generate quizzes and summaries?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. You can generate 5-question active recall quizzes with multiple-choice options, difficulty levels, and verified explanations. You can also generate high-yield revision summaries complete with key concept takeaways and formal definition lists."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Are AI-generated answers always accurate?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No AI system is infallible. While StudyMate grounds responses directly in your uploaded notes and provides exact citations and page references, answers can occasionally contain errors. Students should always cross-reference cited pages when preparing for exams."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What happens if an AI request fails?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "If the Google Gemini API is temporarily busy or rate-limited (HTTP 429), the application uses bounded retries and displays a clear error notification. If offline or unconfigured, the system gracefully falls back to local sample study datasets so you can continue testing features."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
   </head>
   <body>
+    <!-- Fallback content for search crawlers and noscript environments -->
+    <noscript>
+      <div style="padding: 2.5rem 1.5rem; max-width: 800px; margin: 0 auto; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: #171717; line-height: 1.6;">
+        <h1 style="font-size: 2rem; font-weight: 800; margin-bottom: 1rem;">StudyMate AI — Turn your study materials into your personal AI study space</h1>
+        <p style="font-size: 1.1rem; color: #4b5563; margin-bottom: 1.5rem;">
+          StudyMate AI helps students understand course materials, ask document-grounded questions, generate structured summaries, practice active recall with MCQs, review flashcards, track quiz accuracy, and organize 7-day personalized revision plans.
+        </p>
+        <h2 style="font-size: 1.4rem; font-weight: 700; margin-top: 1.5rem; margin-bottom: 0.75rem;">Core Features</h2>
+        <ul style="padding-left: 1.25rem; margin-bottom: 1.5rem;">
+          <li><strong>Document-Grounded Q&A:</strong> Ask questions grounded directly in your uploaded lecture notes and textbooks with verifiable citations.</li>
+          <li><strong>Structured Summaries:</strong> Generate key concept breakdowns and definition tables from your study notes.</li>
+          <li><strong>Active Recall Practice:</strong> Auto-generate 5-question multiple-choice quizzes with verified answers and explanations.</li>
+          <li><strong>Interactive Flashcards:</strong> Rapid spaced review cards for active conceptual retention.</li>
+          <li><strong>Performance Tracking:</strong> Identify weak topics based on quiz scores to focus your study time.</li>
+          <li><strong>Personalized Study Plans:</strong> 7-day revision roadmap tailored to priority topics.</li>
+        </ul>
+        <p style="color: #6b7280; font-size: 0.95rem;">
+          Please enable JavaScript in your browser to experience the complete interactive StudyMate AI learning workspace.
+        </p>
+      </div>
+    </noscript>
+
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>

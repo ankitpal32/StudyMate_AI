@@ -1,0 +1,14 @@
+# https://www.robotstxt.org/robotstxt.html
+# StudyMate AI Search Engine Directives
+
+User-agent: *
+Allow: /
+# Disallow backend and internal API routes
+Disallow: /api/
+# Disallow private user workspace & stateful routes
+Disallow: /app
+Disallow: /*#dashboard*
+Disallow: /*?page=*
+
+# Sitemap location
+Sitemap: https://studymate.ai/sitemap.xml

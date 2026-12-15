@@ -1,5 +1,8 @@
 # quiz.py
-from performance import save_performance
+try:
+    from app.services.performance import save_performance
+except ImportError:
+    from performance import save_performance
 
 def calculate_quiz_score(questions, answers):
     """

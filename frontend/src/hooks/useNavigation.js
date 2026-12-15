@@ -20,7 +20,6 @@ export function useNavigation() {
     return "Dashboard";
   });
 
-  // Listen for hash changes so browser Back/Forward buttons and direct links work seamlessly
   useEffect(() => {
     const handleHashChange = () => {
       if (window.location.hash.startsWith("#dashboard")) {
@@ -28,6 +27,8 @@ export function useNavigation() {
         if (window.location.hash.includes("?page=")) {
           const pageParam = window.location.hash.split("?page=")[1];
           setActiveDashboardPage(decodeURIComponent(pageParam));
+        } else {
+          setActiveDashboardPage("Dashboard");
         }
       } else {
         setView("landing");
@@ -50,7 +51,7 @@ export function useNavigation() {
 
   const backToLanding = () => {
     setView("landing");
-    window.location.hash = "";
+    window.location.hash = "#landing";
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 

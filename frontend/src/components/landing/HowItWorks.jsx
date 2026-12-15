@@ -1,46 +1,50 @@
 export default function HowItWorks() {
   const steps = [
     {
-      num: "01",
-      title: "Study Material",
-      desc: "Bring your study material into your StudyMate workflow.",
+      step: "01",
+      title: "Upload your study material.",
+      description:
+        "Drop PDF, DOCX, TXT, or Markdown notes. StudyMate extracts readable text, chunks it with overlap, and indexes embeddings in ChromaDB.",
     },
     {
-      num: "02",
-      title: "Learn & Practice",
-      desc: "Ask questions, summarize concepts, generate MCQs and flashcards.",
+      step: "02",
+      title: "Ask questions and understand concepts.",
+      description:
+        "Query your notes in natural language. Relevant passages are retrieved first so Gemini answers with exact page and section citations.",
     },
     {
-      num: "03",
-      title: "Improve",
-      desc: "Review weak topics and organize your study plan.",
+      step: "03",
+      title: "Generate summaries and practice questions.",
+      description:
+        "Create structured revision summaries, multiple-choice quizzes, and interactive flashcards tailored to any topic or document.",
+    },
+    {
+      step: "04",
+      title: "Track your progress and improve.",
+      description:
+        "Submit quizzes to record your scores, surface weak topics automatically, and generate a targeted multi-day study plan.",
     },
   ];
 
   return (
-    <section id="how-it-works" className="howitworks-section">
+    <section id="how-it-works" className="how-it-works-section">
       <div className="section-container">
         <div className="section-header-center">
-          <span className="eyebrow">HOW IT WORKS</span>
-          <h2 className="section-title">A simple three-step study workflow.</h2>
+          <span className="eyebrow">WORKFLOW</span>
+          <h2 className="section-title">From raw notes to exam readiness in four steps.</h2>
           <p className="section-subtitle">
-            Move from unorganized study notes to complete concept mastery in three steps.
+            A clear, repeatable study loop powered by retrieval-augmented generation and active recall.
           </p>
         </div>
 
-        <div className="timeline-container">
-          <div className="timeline-connector-line" aria-hidden="true"></div>
-          <div className="timeline-grid">
-            {steps.map((s, index) => (
-              <div key={index} className="timeline-card">
-                <div className="timeline-step-badge">
-                  <span className="step-num">{s.num}</span>
-                </div>
-                <h3 className="timeline-title">{s.title}</h3>
-                <p className="timeline-desc">{s.desc}</p>
-              </div>
-            ))}
-          </div>
+        <div className="how-steps-grid">
+          {steps.map((item) => (
+            <div key={item.step} className="how-step-card">
+              <span className="how-step-badge">{item.step}</span>
+              <h3 className="how-step-title">{item.title}</h3>
+              <p className="how-step-desc">{item.description}</p>
+            </div>
+          ))}
         </div>
       </div>
     </section>

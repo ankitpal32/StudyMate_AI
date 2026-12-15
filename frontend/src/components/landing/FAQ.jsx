@@ -7,32 +7,32 @@ export default function FAQ() {
     {
       question: "What is StudyMate AI?",
       answer:
-        "StudyMate AI is an AI-powered learning assistant designed to help students learn directly from their own study materials using Retrieval-Augmented Generation (RAG).",
+        "StudyMate AI is a focused study workspace that lets students upload their course materials and use AI to ask questions, create structured summaries, generate practice MCQs, review flashcards, track quiz accuracy, and organize a 7-day revision plan.",
     },
     {
-      question: "What can I use StudyMate for?",
+      question: "How does it use my study materials?",
       answer:
-        "You can ask questions about your course materials, generate structured revision summaries, practice MCQs with explanations, review flashcards, identify weak topics, and create personalized revision schedules.",
+        "When you upload notes, StudyMate extracts readable text, breaks it into logical chunks, generates vector embeddings using Sentence Transformers, and stores them in ChromaDB. When you ask a question or generate a summary, relevant chunks are retrieved to ground the answer in your actual notes.",
     },
     {
-      question: "Can I practice MCQs?",
+      question: "Which document formats are supported?",
       answer:
-        "Yes. You can generate practice multiple-choice questions grounded in your study material, complete with 4 options, the correct answer, difficulty ratings, and explanations.",
+        "The application supports PDF (.pdf), Microsoft Word (.docx), plain text (.txt), and Markdown (.md) files up to 10 MB each. Scanned, image-only PDFs without an embedded OCR text layer are not supported.",
     },
     {
-      question: "Can I generate flashcards?",
+      question: "Can I generate quizzes and summaries?",
       answer:
-        "Yes. StudyMate creates revision flashcards focused on core concepts, definitions, and formulas so you can test active recall quickly.",
+        "Yes. You can generate 5-question active recall quizzes with multiple-choice options, difficulty levels, and verified explanations. You can also generate high-yield revision summaries complete with key concept takeaways and formal definition lists.",
     },
     {
-      question: "Can StudyMate identify weak topics?",
+      question: "Are AI-generated answers always accurate?",
       answer:
-        "Yes. Based on your practice quiz performance, StudyMate analyzes your scores and categorizes topics into Strong, Developing, and Needs Practice.",
+        "No AI system is infallible. While StudyMate grounds responses directly in your uploaded notes and provides exact citations and page references, answers can occasionally contain errors. Students should always cross-reference cited pages when preparing for exams.",
     },
     {
-      question: "Does StudyMate require an account?",
+      question: "What happens if an AI request fails?",
       answer:
-        "No account or sign up is required. StudyMate is designed to let you get started immediately in a clean, focused study workspace.",
+        "If the Google Gemini API is temporarily busy or rate-limited (HTTP 429), the application uses bounded retries and displays a clear error notification. If offline or unconfigured, the system gracefully falls back to local sample study datasets so you can continue testing features.",
     },
   ];
 
@@ -47,7 +47,7 @@ export default function FAQ() {
           <span className="eyebrow">COMMON QUESTIONS</span>
           <h2 className="section-title">Frequently asked questions.</h2>
           <p className="section-subtitle">
-            Find answers to common questions about using StudyMate AI.
+            Verified answers about document processing, grounded answers, and study tools.
           </p>
         </div>
 
@@ -68,7 +68,9 @@ export default function FAQ() {
                   id={`faq-question-${idx}`}
                 >
                   <span className="faq-question-text">{faq.question}</span>
-                  <span className="faq-toggle-icon" aria-hidden="true">{isOpen ? "−" : "+"}</span>
+                  <span className="faq-toggle-icon" aria-hidden="true">
+                    {isOpen ? "−" : "+"}
+                  </span>
                 </button>
 
                 {isOpen && (

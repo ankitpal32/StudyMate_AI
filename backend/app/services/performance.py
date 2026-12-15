@@ -1,5 +1,6 @@
 import json
 import os
+import uuid
 from datetime import datetime
 
 
@@ -7,7 +8,8 @@ from datetime import datetime
 # PERFORMANCE FILE
 # ============================================================
 
-PERFORMANCE_FILE = "performance.json"
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+PERFORMANCE_FILE = os.path.join(BASE_DIR, "storage", "performance.json")
 
 
 # ============================================================
@@ -40,12 +42,15 @@ def load_performance():
 
 def save_performance(
     topic,
-    quiz_result
+    quiz_result,
+    document_id=None
 ):
 
     performance_data = load_performance()
 
     record = {
+        "quiz_id": f"quiz_{uuid.uuid4().hex[:12]}",
+        "document_id": document_id,
         "topic": topic,
         "total_questions": quiz_result["total_questions"],
         "correct_answers": quiz_result["correct_answers"],

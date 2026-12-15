@@ -20,25 +20,24 @@ export default function LandingFooter({ onOpenApp, onOpenLegal }) {
       <div className="section-container footer-container">
         <div className="footer-top">
           <div className="footer-brand">
-            <div
+            <a
+              href="#top"
               className="logo-brand-row"
-              onClick={() => scrollTo("top")}
-              role="button"
-              tabIndex={0}
-              onKeyDown={(e) => {
-                if (e.key === "Enter" || e.key === " ") scrollTo("top");
+              onClick={(e) => {
+                e.preventDefault();
+                scrollTo("top");
               }}
-              style={{ cursor: "pointer" }}
+              style={{ cursor: "pointer", textDecoration: "none", color: "inherit" }}
               aria-label="StudyMate AI Home"
             >
               <div className="landing-logo-icon">S</div>
               <div>
                 <h3 className="footer-title">StudyMate AI</h3>
-                <span className="footer-subtitle">AI Learning Assistant</span>
+                <span className="footer-subtitle">Learning Workspace</span>
               </div>
-            </div>
+            </a>
             <p className="footer-tagline">
-              Your personal AI-powered study companion designed for focused comprehension, practice questions, and revision planning.
+              An AI-powered learning workspace designed to help students upload study materials, ask grounded questions, create summaries, practice MCQs, and plan revision.
             </p>
           </div>
 
@@ -46,61 +45,103 @@ export default function LandingFooter({ onOpenApp, onOpenLegal }) {
             {/* Column 1: Navigation */}
             <div className="footer-col">
               <span className="footer-col-title">NAVIGATION</span>
-              <button type="button" onClick={() => scrollTo("features")}>
+              <a
+                href="#product-preview"
+                onClick={(e) => {
+                  e.preventDefault();
+                  scrollTo("product-preview");
+                }}
+              >
+                Product
+              </a>
+              <a
+                href="#features"
+                onClick={(e) => {
+                  e.preventDefault();
+                  scrollTo("features");
+                }}
+              >
                 Features
-              </button>
-              <button type="button" onClick={() => scrollTo("how-it-works")}>
+              </a>
+              <a
+                href="#how-it-works"
+                onClick={(e) => {
+                  e.preventDefault();
+                  scrollTo("how-it-works");
+                }}
+              >
                 How It Works
-              </button>
-              <button type="button" onClick={() => scrollTo("ai-tools")}>
-                AI Tools
-              </button>
-              <button type="button" onClick={() => scrollTo("about")}>
-                About
-              </button>
+              </a>
+              <a
+                href="#faq"
+                onClick={(e) => {
+                  e.preventDefault();
+                  scrollTo("faq");
+                }}
+              >
+                FAQ
+              </a>
             </div>
 
             {/* Column 2: Product */}
             <div className="footer-col">
-              <span className="footer-col-title">PRODUCT</span>
+              <span className="footer-col-title">WORKSPACE</span>
               <button type="button" onClick={onOpenApp}>
-                Open StudyMate →
+                Start Studying →
               </button>
             </div>
 
             {/* Column 3: Legal */}
             <div className="footer-col">
-              <span className="footer-col-title">LEGAL</span>
-              <button type="button" onClick={() => onOpenLegal?.("privacy")}>
-                Privacy Policy
-              </button>
-              <button type="button" onClick={() => onOpenLegal?.("terms")}>
-                Terms & Conditions
-              </button>
+              <span className="footer-col-title">INFORMATION</span>
+              <a
+                href="#privacy"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onOpenLegal?.("privacy");
+                }}
+              >
+                Privacy Notice
+              </a>
+              <a
+                href="#terms"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onOpenLegal?.("terms");
+                }}
+              >
+                Terms of Use
+              </a>
             </div>
           </div>
         </div>
 
         <div className="footer-bottom">
           <p className="footer-note">
-            © 2026 StudyMate AI. Built as an AI-powered educational study assistant.
+            © {new Date().getFullYear()} StudyMate AI. Built as an AI-powered educational study assistant.
           </p>
           <div className="footer-legal-inline">
-            <button
-              type="button"
+            <a
+              href="#privacy"
               className="footer-inline-link"
-              onClick={() => onOpenLegal?.("privacy")}
+              onClick={(e) => {
+                e.preventDefault();
+                onOpenLegal?.("privacy");
+              }}
             >
               Privacy
-            </button>
+            </a>
             <span className="footer-inline-dot">•</span>
-            <button
-              type="button"
+            <a
+              href="#terms"
               className="footer-inline-link"
-              onClick={() => onOpenLegal?.("terms")}
+              onClick={(e) => {
+                e.preventDefault();
+                onOpenLegal?.("terms");
+              }}
             >
               Terms
-            </button>
+            </a>
           </div>
         </div>
       </div>

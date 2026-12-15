@@ -4,6 +4,9 @@ pydantic
 sentence-transformers
 numpy
 pymupdf
+pypdf
 chromadb
 google-genai
 python-dotenv
+python-multipart
+python-docx

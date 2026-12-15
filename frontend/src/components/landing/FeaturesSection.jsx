@@ -1,86 +1,68 @@
+import {
+  IconMessageSquare,
+  IconFileText,
+  IconTarget,
+  IconLayers,
+  IconTrendingUp,
+  IconCalendar,
+  IconArrowRight,
+} from "../ui/Icons";
+
 export default function FeaturesSection({ onOpenPage }) {
   const featuresList = [
     {
       id: "Ask AI",
       num: "01",
-      category: "Q&A",
-      title: "Ask StudyMate",
-      description: "Ask questions from your study material.",
-      icon: (
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
-        </svg>
-      ),
+      category: "GROUNDED Q&A",
+      title: "AI Document Assistant",
+      description:
+        "Ask multi-turn questions scoped to a specific document or your entire library, with verified page and section citations.",
+      icon: IconMessageSquare,
     },
     {
       id: "Summary",
       num: "02",
       category: "SYNTHESIS",
       title: "Smart Summaries",
-      description: "Turn long material into concise revision notes.",
-      icon: (
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-          <line x1="8" y1="6" x2="21" y2="6" />
-          <line x1="8" y1="12" x2="21" y2="12" />
-          <line x1="8" y1="18" x2="21" y2="18" />
-          <line x1="3" y1="6" x2="3.01" y2="6" />
-          <line x1="3" y1="12" x2="3.01" y2="12" />
-          <line x1="3" y1="18" x2="3.01" y2="18" />
-        </svg>
-      ),
+      description:
+        "Distill dense chapters into an executive overview, key concepts, terminology definitions, and exam revision points.",
+      icon: IconFileText,
     },
     {
       id: "MCQs",
       num: "03",
-      category: "ASSESSMENT",
-      title: "MCQ Practice",
-      description: "Generate practice questions for revision.",
-      icon: (
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-          <circle cx="12" cy="12" r="10" />
-          <path d="m9 12 2 2 4-4" />
-        </svg>
-      ),
+      category: "ACTIVE RECALL",
+      title: "MCQ Generation",
+      description:
+        "Generate multiple-choice practice quizzes grounded in your notes with difficulty tags and answer explanations.",
+      icon: IconTarget,
     },
     {
       id: "Flashcards",
       num: "04",
-      category: "ACTIVE RECALL",
-      title: "AI Flashcards",
-      description: "Create quick revision cards.",
-      icon: (
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-          <rect x="2" y="7" width="20" height="14" rx="2" ry="2" />
-          <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
-        </svg>
-      ),
+      category: "SPACED REVIEW",
+      title: "Interactive Flashcards",
+      description:
+        "Flip through keyboard-accessible revision cards, track deck progress, and mark concepts as mastered.",
+      icon: IconLayers,
     },
     {
-      id: "Weak Topics",
+      id: "Performance",
       num: "05",
-      category: "DIAGNOSTICS",
-      title: "Weak Topics",
-      description: "Identify topics that need more practice.",
-      icon: (
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-        </svg>
-      ),
+      category: "ANALYTICS",
+      title: "Performance Tracking",
+      description:
+        "Save quiz attempts automatically, inspect score trends, and pinpoint strong, developing, and weak topics.",
+      icon: IconTrendingUp,
     },
     {
       id: "Study Plan",
       num: "06",
-      category: "SCHEDULE",
-      title: "Study Plan",
-      description: "Create a structured revision plan.",
-      icon: (
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-          <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
-          <line x1="16" y1="2" x2="16" y2="6" />
-          <line x1="8" y1="2" x2="8" y2="6" />
-          <line x1="3" y1="10" x2="21" y2="10" />
-        </svg>
-      ),
+      category: "PLANNING",
+      title: "Personalized Study Plans",
+      description:
+        "Turn your weak-topic diagnostics and indexed course material into a structured, day-by-day revision schedule.",
+      icon: IconCalendar,
     },
   ];
 
@@ -88,41 +70,44 @@ export default function FeaturesSection({ onOpenPage }) {
     <section id="features" className="features-section">
       <div className="section-container">
         <div className="section-header-center">
-          <span className="eyebrow">FEATURES</span>
-          <h2 className="section-title">Everything you need to master your coursework.</h2>
+          <span className="eyebrow">CAPABILITIES</span>
+          <h2 className="section-title">Everything you need to master your notes.</h2>
           <p className="section-subtitle">
-            StudyMate unites notes, active recall, question generation, and revision planning in one simple workspace.
+            Six focused tools built on one RAG pipeline—connected directly to your uploaded study materials.
           </p>
         </div>
 
         <div className="features-clean-grid">
-          {featuresList.map((item, index) => (
-            <div
-              key={index}
-              className="feature-clean-card"
-              onClick={() => onOpenPage(item.id)}
-              role="button"
-              tabIndex={0}
-              onKeyDown={(e) => {
-                if (e.key === "Enter" || e.key === " ") {
-                  e.preventDefault();
-                  onOpenPage(item.id);
-                }
-              }}
-              aria-label={`Open ${item.title}`}
-            >
-              <div className="feature-top-row">
-                <div className="feature-clean-icon">{item.icon}</div>
-                <span className="feature-category-label">{item.num} / {item.category}</span>
-              </div>
-              <h3 className="feature-clean-title">{item.title}</h3>
-              <p className="feature-clean-desc">{item.description}</p>
-              <div className="feature-clean-action">
-                <span>Try {item.title}</span>
-                <span className="action-arrow" aria-hidden="true">→</span>
-              </div>
-            </div>
-          ))}
+          {featuresList.map((item) => {
+            const ItemIcon = item.icon;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                className="feature-clean-card"
+                onClick={() => onOpenPage && onOpenPage(item.id)}
+              >
+                <div className="feature-card-top">
+                  <div className="feature-icon-box" aria-hidden="true">
+                    <ItemIcon size={18} />
+                  </div>
+                  <span className="feature-num-badge">{item.num}</span>
+                </div>
+
+                <div className="feature-card-body">
+                  <span className="feature-category-tag">{item.category}</span>
+                  <h3 className="feature-card-title">{item.title}</h3>
+                  <p className="feature-card-desc">{item.description}</p>
+                </div>
+
+                <div className="feature-card-footer">
+                  <span className="feature-open-link">
+                    Open tool <IconArrowRight size={13} />
+                  </span>
+                </div>
+              </button>
+            );
+          })}
         </div>
       </div>
     </section>

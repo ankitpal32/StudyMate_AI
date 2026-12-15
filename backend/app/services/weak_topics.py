@@ -1,44 +1,7 @@
-import json
-import os
-
-
-# ============================================================
-# 1. PERFORMANCE FILE
-# ============================================================
-
-PERFORMANCE_FILE = "performance.json"
-
-
-# ============================================================
-# 2. LOAD PERFORMANCE
-# ============================================================
-
-def load_performance():
-
-    if not os.path.exists(PERFORMANCE_FILE):
-        return []
-
-    try:
-
-        with open(
-            PERFORMANCE_FILE,
-            "r",
-            encoding="utf-8"
-        ) as file:
-
-            data = json.load(file)
-
-            if not isinstance(data, list):
-                return []
-
-            return data
-
-    except (
-        json.JSONDecodeError,
-        OSError
-    ):
-
-        return []
+try:
+    from app.services.performance import load_performance
+except ImportError:
+    from performance import load_performance
 
 
 # ============================================================

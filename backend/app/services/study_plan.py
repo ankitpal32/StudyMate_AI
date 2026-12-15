@@ -1,40 +1,29 @@
-import os
-import time
+import logging
 from typing import List
-
-import chromadb
-from dotenv import load_dotenv
-from sentence_transformers import SentenceTransformer
-
-from google import genai
-from google.genai import types
-from google.genai.errors import ServerError, ClientError
 
 from pydantic import BaseModel
 
-from weak_topics import analyze_performance
-
-
-# ============================================================
-# 1. LOAD ENVIRONMENT
-# ============================================================
-
-load_dotenv()
-
-GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
-
-if not GEMINI_API_KEY:
-    raise ValueError(
-        "GEMINI_API_KEY is missing.\n"
-        "Add GEMINI_API_KEY=your_key to your .env file."
+try:
+    from app.services.weak_topics import analyze_performance
+    from app.services.ai_providers import ai_manager, ProviderError
+    from app.services.rag import (
+        embedding_model,
+        collection,
+    )
+except ImportError:
+    from weak_topics import analyze_performance
+    from ai_providers import ai_manager, ProviderError
+    from rag import (
+        embedding_model,
+        collection,
     )
 
+logger = logging.getLogger(__name__)
+
 
 # ============================================================
-# 2. CONFIGURATION
+# 1. CONFIGURATION
 # ============================================================
-
-MODEL_NAME = "gemini-3.8-flash"
 
 DAYS = 7
 
@@ -42,7 +31,7 @@ RESULTS_PER_TOPIC = 4
 
 
 # ============================================================
-# 3. STUDY PLAN MODELS
+# 2. STUDY PLAN MODELS
 # ============================================================
 
 class StudyDay(BaseModel):
@@ -60,41 +49,6 @@ class StudyPlan(BaseModel):
 
 
 # ============================================================
-# 4. GEMINI CLIENT
-# ============================================================
-
-gemini_client = genai.Client(
-    api_key=GEMINI_API_KEY
-)
-
-
-# ============================================================
-# 5. LOAD EMBEDDING MODEL
-# ============================================================
-
-print("Loading embedding model...")
-
-embedding_model = SentenceTransformer(
-    "sentence-transformers/all-MiniLM-L6-v2"
-)
-
-print("Embedding model loaded.")
-
-
-# ============================================================
-# 6. CONNECT TO CHROMADB
-# ============================================================
-
-chroma_client = chromadb.PersistentClient(
-    path="./chroma_db"
-)
-
-collection = chroma_client.get_or_create_collection(
-    name="study_material"
-)
-
-
-# ============================================================
 # 7. GET WEAK TOPICS
 # ============================================================
 
@@ -102,10 +56,10 @@ def get_weak_topics():
 
     analysis = analyze_performance()
 
-    weak_topics = analysis.get(
-        "weak_topics",
-        []
-    )
+    weak_topics = analysis.get("weak_topics", [])
+    if not weak_topics:
+        # Fall back to developing topics if no topic is strictly < 60%
+        weak_topics = analysis.get("developing_topics", [])
 
     return weak_topics
 
@@ -119,15 +73,17 @@ def retrieve_study_material(
     results_per_topic=RESULTS_PER_TOPIC
 ):
 
+    total_count = collection.count()
+    if total_count == 0:
+        return ""
+
     all_context = ""
 
     for item in weak_topics:
 
         topic = item["topic"]
 
-        print(
-            f"\nRetrieving material for: {topic}"
-        )
+        logger.info("Retrieving material for: %s", topic)
 
         embedding = embedding_model.encode(
             [topic]
@@ -137,15 +93,12 @@ def retrieve_study_material(
 
             results = collection.query(
                 query_embeddings=embedding,
-                n_results=results_per_topic
+                n_results=min(results_per_topic, total_count)
             )
 
         except Exception as error:
 
-            print(
-                f"\nCould not retrieve material "
-                f"for {topic}: {error}"
-            )
+            logger.warning("Could not retrieve material for %s: %s", topic, error)
 
             continue
 
@@ -246,133 +199,13 @@ The weak topic names are:
 """
 
     try:
-
-        print(
-            "\nGenerating personalized study plan..."
-        )
-
-        response = gemini_client.models.generate_content(
-            model=MODEL_NAME,
-            contents=prompt,
-            config=types.GenerateContentConfig(
-                response_mime_type="application/json",
-                response_schema=StudyPlan
-            )
-        )
-
-        # ----------------------------------------------------
-        # Structured response
-        # ----------------------------------------------------
-
-        if getattr(
-            response,
-            "parsed",
-            None
-        ) is not None:
-
-            return response.parsed
-
-        # ----------------------------------------------------
-        # Fallback JSON parsing
-        # ----------------------------------------------------
-
-        if response.text:
-
-            return StudyPlan.model_validate_json(
-                response.text
-            )
-
-        print(
-            "\nGemini returned an empty response."
-        )
-
+        logger.info("Generating personalized study plan via AI provider manager...")
+        return ai_manager.generate_study_plan(prompt, schema_model=StudyPlan, has_document_context=True).data
+    except ProviderError as err:
+        logger.error("Study plan generation failed: %s", err.message)
         return None
-
-    # ========================================================
-    # QUOTA ERROR
-    # ========================================================
-
-    except ClientError as error:
-
-        error_text = str(error)
-
-        if (
-            "429" in error_text
-            or "RESOURCE_EXHAUSTED" in error_text
-            or "quota" in error_text.lower()
-        ):
-
-            print(
-                "\n======================================"
-            )
-
-            print(
-                "Gemini API quota has been exhausted."
-            )
-
-            print(
-                "======================================"
-            )
-
-            print(
-                "\nYour RAG and ChromaDB are working."
-            )
-
-            print(
-                "The failure happened while asking "
-                "Gemini to create the study plan."
-            )
-
-            print(
-                "\nDo NOT keep retrying right now."
-            )
-
-            print(
-                "Your Gemini error contains the "
-                "quota reset time."
-            )
-
-            return None
-
-        print(
-            f"\nGemini API error:\n{error}"
-        )
-
-        return None
-
-    # ========================================================
-    # TEMPORARY SERVER ERROR
-    # ========================================================
-
-    except ServerError as error:
-
-        print(
-            "\nGemini server temporarily unavailable."
-        )
-
-        print(
-            f"Error: {error}"
-        )
-
-        print(
-            "\nYou can try again later."
-        )
-
-        return None
-
-    # ========================================================
-    # OTHER ERROR
-    # ========================================================
-
     except Exception as error:
-
-        print(
-            "\nUnexpected error while generating "
-            "the study plan:"
-        )
-
-        print(error)
-
+        logger.error("Unexpected error while generating the study plan: %s", error)
         return None
 
 

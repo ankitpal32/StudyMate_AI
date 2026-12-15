@@ -1,24 +1,30 @@
+import { IconCheck, IconFileText, IconSparkles, IconInfo } from "../ui/Icons";
+
 export default function AboutSection() {
-  const blocks = [
+  const trustPillars = [
     {
-      num: "01",
-      title: "Focused Comprehension",
-      desc: "StudyMate helps break down complex notes and lecture slides into clear explanations without distraction.",
+      title: "Grounded Retrieval",
+      tag: "RAG PIPELINE",
+      desc: "Answers are synthesized strictly from chunks retrieved from your uploaded study documents using ChromaDB and Sentence Transformers.",
+      icon: IconSparkles,
     },
     {
-      num: "02",
-      title: "Active Practice",
-      desc: "Testing yourself through multiple-choice questions and flashcards supports active recall instead of passive reading.",
+      title: "Inspectable Citations",
+      tag: "PAGE REFERENCES",
+      desc: "Every answer cites exact filenames and page numbers where available so you can trace every explanation directly back to your notes.",
+      icon: IconFileText,
     },
     {
-      num: "03",
-      title: "Identify Weak Spots",
-      desc: "Review performance to concentrate study time on topics that need more attention.",
+      title: "Honest Limitations",
+      tag: "VERIFICATION FIRST",
+      desc: "AI responses can still contain inaccuracies or omissions. We encourage students to cross-reference citations for critical exam prep.",
+      icon: IconInfo,
     },
     {
-      num: "04",
-      title: "Organized Revision",
-      desc: "Turn broad syllabi into manageable, structured revision steps.",
+      title: "Reliable Architecture",
+      tag: "SERVICE RESILIENCE",
+      desc: "The system uses bounded exponential backoff on temporary API rate limits and provides graceful offline demo datasets when unconfigured.",
+      icon: IconCheck,
     },
   ];
 
@@ -26,21 +32,29 @@ export default function AboutSection() {
     <section id="about" className="about-section">
       <div className="section-container">
         <div className="section-header-center">
-          <span className="eyebrow">ABOUT STUDYMATE</span>
-          <h2 className="section-title">Built to make studying more focused.</h2>
+          <span className="eyebrow">TRUST & TRANSPARENCY</span>
+          <h2 className="section-title">Honest, reliable educational technology.</h2>
           <p className="section-subtitle">
-            StudyMate is an AI learning assistant designed to help students organize materials, test their comprehension, and plan productive revision sessions.
+            We believe AI should empower students with clear, verifiable information rather than ungrounded claims or black-box answers.
           </p>
         </div>
 
         <div className="about-pillars-grid">
-          {blocks.map((b, idx) => (
-            <div key={idx} className="about-pillar-card">
-              <span className="about-pillar-num">{b.num}</span>
-              <h3 className="about-pillar-title">{b.title}</h3>
-              <p className="about-pillar-desc">{b.desc}</p>
-            </div>
-          ))}
+          {trustPillars.map((b, idx) => {
+            const PillarIcon = b.icon;
+            return (
+              <div key={idx} className="about-pillar-card">
+                <div className="pillar-header-row">
+                  <span className="pillar-tag">{b.tag}</span>
+                  <div className="pillar-icon-wrap" aria-hidden="true">
+                    <PillarIcon size={16} />
+                  </div>
+                </div>
+                <h3 className="about-pillar-title">{b.title}</h3>
+                <p className="about-pillar-desc">{b.desc}</p>
+              </div>
+            );
+          })}
         </div>
       </div>
     </section>

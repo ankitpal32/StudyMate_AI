@@ -1,14 +1,19 @@
+import logging
 import os
-import time
-from typing import List, Literal
+from typing import List, Literal, Optional
 
 import chromadb
 from dotenv import load_dotenv
 from sentence_transformers import SentenceTransformer
-from google import genai
-from google.genai.errors import ServerError, ClientError
-from google.genai import types
 from pydantic import BaseModel
+
+try:
+    from app.services.ai_providers import ai_manager, ProviderError
+except ImportError:
+    from ai_providers import ai_manager, ProviderError
+
+
+logger = logging.getLogger(__name__)
 
 
 # ============================================================
@@ -45,39 +50,29 @@ class FlashcardSet(BaseModel):
 
 
 # ============================================================
-# 2. LOAD ENVIRONMENT
+# 2. LOAD EMBEDDING MODEL & CHROMADB
 # ============================================================
 
-load_dotenv()
-
-GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
-
-if not GEMINI_API_KEY:
-    raise ValueError(
-        "GEMINI_API_KEY is missing. "
-        "Add GEMINI_API_KEY=your_key to your .env file."
-    )
-
-
-# ============================================================
-# 3. LOAD EMBEDDING MODEL
-# ============================================================
-
-print("Loading embedding model...")
+logger.info("Loading embedding model...")
 
 embedding_model = SentenceTransformer(
     "sentence-transformers/all-MiniLM-L6-v2"
 )
 
-print("Embedding model loaded.")
+logger.info("Embedding model loaded.")
 
-
-# ============================================================
-# 4. CONNECT TO CHROMADB
-# ============================================================
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+load_dotenv(os.path.join(BASE_DIR, ".env"))
+load_dotenv()
+_raw_chroma = os.getenv("CHROMA_PERSIST_DIRECTORY", "").strip()
+CHROMA_PATH = (
+    os.path.abspath(os.path.join(BASE_DIR, _raw_chroma))
+    if _raw_chroma and not os.path.isabs(_raw_chroma)
+    else (_raw_chroma or os.path.join(BASE_DIR, "storage", "chroma_db"))
+)
 
 chroma_client = chromadb.PersistentClient(
-    path="./chroma_db"
+    path=CHROMA_PATH
 )
 
 collection = chroma_client.get_or_create_collection(
@@ -86,30 +81,31 @@ collection = chroma_client.get_or_create_collection(
 
 
 # ============================================================
-# 5. CONNECT TO GEMINI
-# ============================================================
-
-gemini_client = genai.Client(
-    api_key=GEMINI_API_KEY
-)
-
-
-# ============================================================
 # 6. SEARCH DOCUMENTS
 # ============================================================
 
-def search_documents(question, number_of_results=3):
+def search_documents(question, number_of_results=3, document_id=None):
+    total_count = collection.count()
+    if total_count == 0:
+        return {"documents": [[]], "metadatas": [[]], "distances": [[]]}
 
     question_embedding = embedding_model.encode(
         [question]
     ).tolist()
 
-    results = collection.query(
-        query_embeddings=question_embedding,
-        n_results=number_of_results
-    )
+    query_params = {
+        "query_embeddings": question_embedding,
+        "n_results": min(number_of_results, total_count)
+    }
+    if document_id:
+        query_params["where"] = {"document_id": document_id}
 
-    return results
+    try:
+        results = collection.query(**query_params)
+        return results
+    except Exception as exc:
+        logger.warning("ChromaDB query failed: %s", exc)
+        return {"documents": [[]], "metadatas": [[]], "distances": [[]]}
 
 
 # ============================================================
@@ -118,24 +114,34 @@ def search_documents(question, number_of_results=3):
 
 def build_context(results):
 
-    documents = results["documents"][0]
-    metadatas = results["metadatas"][0]
+    docs_list = results.get("documents", [])
+    metas_list = results.get("metadatas", [])
+
+    documents = docs_list[0] if len(docs_list) > 0 else []
+    metadatas = metas_list[0] if len(metas_list) > 0 else []
 
     context = ""
     sources = []
 
     for i, document in enumerate(documents):
 
-        page = metadatas[i]["page"]
+        meta = metadatas[i] if i < len(metadatas) and metadatas[i] else {}
+        page = meta.get("page")
+        filename = meta.get("filename")
+        source_loc = meta.get("source_location") or (f"Page {page}" if page else f"Source {i + 1}")
+        header_title = f"{filename} - {source_loc}" if filename else source_loc
 
         context += f"""
-[Source {i + 1} | Page {page}]
+[{header_title}]
 {document}
 """
 
         sources.append({
             "source": i + 1,
-            "page": page,
+            "page": page if page is not None else 1,
+            "source_location": source_loc,
+            "filename": filename or "",
+            "document_id": meta.get("document_id", ""),
             "text": document
         })
 
@@ -149,16 +155,20 @@ def build_context(results):
 def remove_duplicate_sources(sources):
 
     unique_sources = []
-    seen_pages = set()
+    seen = set()
 
     for source in sources:
 
-        page = source["page"]
+        key = (
+            source.get("document_id") or source.get("filename", ""),
+            source.get("page"),
+            source.get("source_location")
+        )
 
-        if page not in seen_pages:
+        if key not in seen:
 
             unique_sources.append(source)
-            seen_pages.add(page)
+            seen.add(key)
 
     return unique_sources
 
@@ -219,60 +229,11 @@ Retrieved Study Material:
 {context}
 """
 
-    max_retries = 5
-
-    for attempt in range(max_retries):
-
-        try:
-
-            print(
-                f"\nGenerating answer "
-                f"(attempt {attempt + 1}/{max_retries})..."
-            )
-
-            response = gemini_client.models.generate_content(
-                model="gemini-3.8-flash",
-                contents=prompt
-            )
-
-            return response.text
-
-        except ClientError as error:
-
-            error_text = str(error)
-
-            if (
-                "429" in error_text
-                or "RESOURCE_EXHAUSTED" in error_text
-            ):
-
-                print(
-                    "\nGemini API quota has been exhausted."
-                )
-
-                return (
-                    "Gemini API quota has been exhausted. "
-                    "Please try again after the quota resets."
-                )
-
-            raise
-
-        except ServerError:
-
-            print(
-                "\nGemini temporarily unavailable (503)."
-            )
-
-            if attempt == max_retries - 1:
-
-                return (
-                    "Gemini is temporarily unavailable right now. "
-                    "Please try again later."
-                )
-
-            wait_and_retry(attempt)
-
-    return "Unable to generate an answer."
+    try:
+        return ai_manager.generate_response(prompt, has_document_context=True).data
+    except ProviderError as err:
+        logger.error("generate_answer failed across providers: %s", err.message)
+        raise
 
 
 # ============================================================
@@ -300,73 +261,23 @@ Study Material:
 {context}
 """
 
-    max_retries = 5
-
-    for attempt in range(max_retries):
-
-        try:
-
-            print(
-                f"\nGenerating summary "
-                f"(attempt {attempt + 1}/{max_retries})..."
-            )
-
-            response = gemini_client.models.generate_content(
-                model="gemini-3.8-flash",
-                contents=prompt,
-                config=types.GenerateContentConfig(
-                    response_mime_type="application/json",
-                    response_schema=StudySummary
-                )
-            )
-
-            if getattr(response, "parsed", None) is not None:
-                return response.parsed
-
-            return StudySummary.model_validate_json(
-                response.text
-            )
-
-        except ClientError as error:
-
-            error_text = str(error)
-
-            if (
-                "429" in error_text
-                or "RESOURCE_EXHAUSTED" in error_text
-            ):
-
-                print(
-                    "\nGemini API quota has been exhausted."
-                )
-
-                return None
-
-            raise
-
-        except ServerError:
-
-            print(
-                "\nGemini temporarily unavailable (503)."
-            )
-
-            if attempt == max_retries - 1:
-                return None
-
-            wait_and_retry(attempt)
-
-    return None
+    try:
+        return ai_manager.generate_summary(prompt, schema_model=StudySummary, has_document_context=True).data
+    except ProviderError as err:
+        logger.error("generate_summary failed: %s", err.message)
+        return None
 
 
 # ============================================================
 # 12. SUMMARIZE A TOPIC
 # ============================================================
 
-def summarize_topic(topic):
+def summarize_topic(topic, document_id: Optional[str] = None):
 
     results = search_documents(
         topic,
-        number_of_results=8
+        number_of_results=8,
+        document_id=document_id
     )
 
     context, retrieved_sources = build_context(
@@ -377,9 +288,25 @@ def summarize_topic(topic):
         retrieved_sources
     )
 
+    if not context.strip():
+        return {
+            "topic": topic,
+            "summary": None,
+            "sources": [],
+            "message": "No relevant content was found in the selected study material for this topic."
+        }
+
     summary = generate_summary(
         context
     )
+
+    if summary is None:
+        return {
+            "topic": topic,
+            "summary": None,
+            "sources": sources,
+            "error": "Gemini AI service is currently unavailable or quota-exhausted. Please try again shortly."
+        }
 
     return {
         "topic": topic,
@@ -421,62 +348,11 @@ Study Material:
 {context}
 """
 
-    max_retries = 5
-
-    for attempt in range(max_retries):
-
-        try:
-
-            print(
-                f"\nGenerating MCQs "
-                f"(attempt {attempt + 1}/{max_retries})..."
-            )
-
-            response = gemini_client.models.generate_content(
-                model="gemini-3.8-flash",
-                contents=prompt,
-                config=types.GenerateContentConfig(
-                    response_mime_type="application/json",
-                    response_schema=MCQSet
-                )
-            )
-
-            if getattr(response, "parsed", None) is not None:
-                return response.parsed
-
-            return MCQSet.model_validate_json(
-                response.text
-            )
-
-        except ClientError as error:
-
-            error_text = str(error)
-
-            if (
-                "429" in error_text
-                or "RESOURCE_EXHAUSTED" in error_text
-            ):
-
-                print(
-                    "\nGemini API quota has been exhausted."
-                )
-
-                return None
-
-            raise
-
-        except ServerError:
-
-            print(
-                "\nGemini temporarily unavailable (503)."
-            )
-
-            if attempt == max_retries - 1:
-                return None
-
-            wait_and_retry(attempt)
-
-    return None
+    try:
+        return ai_manager.generate_mcqs(prompt, schema_model=MCQSet, has_document_context=True).data
+    except ProviderError as err:
+        logger.error("generate_mcqs failed: %s", err.message)
+        return None
 
 
 # ============================================================
@@ -485,12 +361,14 @@ Study Material:
 
 def generate_mcq_quiz(
     topic,
-    number_of_questions=5
+    number_of_questions=5,
+    document_id: Optional[str] = None
 ):
 
     results = search_documents(
         topic,
-        number_of_results=8
+        number_of_results=8,
+        document_id=document_id
     )
 
     context, retrieved_sources = build_context(
@@ -501,10 +379,26 @@ def generate_mcq_quiz(
         retrieved_sources
     )
 
+    if not context.strip():
+        return {
+            "topic": topic,
+            "mcqs": None,
+            "sources": [],
+            "message": "No relevant content was found in the selected study material for this topic."
+        }
+
     mcqs = generate_mcqs(
         context,
         number_of_questions
     )
+
+    if mcqs is None:
+        return {
+            "topic": topic,
+            "mcqs": None,
+            "sources": sources,
+            "error": "Gemini AI service is currently unavailable or quota-exhausted. Please try again shortly."
+        }
 
     return {
         "topic": topic,
@@ -548,62 +442,11 @@ Study Material:
 {context}
 """
 
-    max_retries = 5
-
-    for attempt in range(max_retries):
-
-        try:
-
-            print(
-                f"\nGenerating flashcards "
-                f"(attempt {attempt + 1}/{max_retries})..."
-            )
-
-            response = gemini_client.models.generate_content(
-                model="gemini-3.8-flash",
-                contents=prompt,
-                config=types.GenerateContentConfig(
-                    response_mime_type="application/json",
-                    response_schema=FlashcardSet
-                )
-            )
-
-            if getattr(response, "parsed", None) is not None:
-                return response.parsed
-
-            return FlashcardSet.model_validate_json(
-                response.text
-            )
-
-        except ClientError as error:
-
-            error_text = str(error)
-
-            if (
-                "429" in error_text
-                or "RESOURCE_EXHAUSTED" in error_text
-            ):
-
-                print(
-                    "\nGemini API quota has been exhausted."
-                )
-
-                return None
-
-            raise
-
-        except ServerError:
-
-            print(
-                "\nGemini temporarily unavailable (503)."
-            )
-
-            if attempt == max_retries - 1:
-                return None
-
-            wait_and_retry(attempt)
-
-    return None
+    try:
+        return ai_manager.generate_flashcards(prompt, schema_model=FlashcardSet, has_document_context=True).data
+    except ProviderError as err:
+        logger.error("generate_flashcards failed: %s", err.message)
+        return None
 
 
 # ============================================================
@@ -612,12 +455,14 @@ Study Material:
 
 def generate_flashcard_set(
     topic,
-    number_of_flashcards=8
+    number_of_flashcards=8,
+    document_id: Optional[str] = None
 ):
 
     results = search_documents(
         topic,
-        number_of_results=8
+        number_of_results=8,
+        document_id=document_id
     )
 
     context, retrieved_sources = build_context(
@@ -628,10 +473,26 @@ def generate_flashcard_set(
         retrieved_sources
     )
 
+    if not context.strip():
+        return {
+            "topic": topic,
+            "flashcards": None,
+            "sources": [],
+            "message": "No relevant content was found in the selected study material for this topic."
+        }
+
     flashcards = generate_flashcards(
         context,
         number_of_flashcards
     )
+
+    if flashcards is None:
+        return {
+            "topic": topic,
+            "flashcards": None,
+            "sources": sources,
+            "error": "Gemini AI service is currently unavailable or quota-exhausted. Please try again shortly."
+        }
 
     return {
         "topic": topic,
@@ -644,11 +505,12 @@ def generate_flashcard_set(
 # 17. MAIN STUDYMATE RAG FUNCTION
 # ============================================================
 
-def ask_studymate(question, history):
+def ask_studymate(question, history, document_id=None):
 
     results = search_documents(
         question,
-        number_of_results=3
+        number_of_results=3,
+        document_id=document_id
     )
 
     context, retrieved_sources = build_context(
@@ -658,6 +520,13 @@ def ask_studymate(question, history):
     sources = remove_duplicate_sources(
         retrieved_sources
     )
+
+    if not context.strip():
+        return {
+            "question": question,
+            "answer": "No relevant content was found in the selected study material for this question.",
+            "sources": []
+        }
 
     answer = generate_answer(
         question,

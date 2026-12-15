@@ -40,7 +40,10 @@ def create_chunks(pages, chunk_size=500, overlap=50):
     return chunks
 
 if __name__ == "__main__":
-    pages = extract_text_from_pdf("data/study.pdf")
+    import os
+    BASE_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    pdf_path = os.path.join(BASE_DIR, "data", "study.pdf")
+    pages = extract_text_from_pdf(pdf_path)
 
     chunks = create_chunks(pages)
 

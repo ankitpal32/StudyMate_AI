@@ -1,8 +1,10 @@
+import { IconArrowRight, IconFileText, IconCheck, IconMessageSquare, IconTarget, IconTrendingUp } from "../ui/Icons";
+
 export default function Hero({ onOpenApp }) {
-  const scrollToFeatures = () => {
-    const el = document.getElementById("features");
+  const scrollToHowItWorks = () => {
+    const el = document.getElementById("how-it-works");
     if (el) {
-      const navOffset = 76;
+      const navOffset = 72;
       const pos = el.getBoundingClientRect().top + window.pageYOffset;
       window.scrollTo({ top: pos - navOffset, behavior: "smooth" });
     }
@@ -12,22 +14,18 @@ export default function Hero({ onOpenApp }) {
     <section id="hero" className="hero-section">
       <div className="section-container">
         <div className="hero-grid">
-          {/* Left Column: Text & CTAs */}
           <div className="hero-content">
             <div className="eyebrow-pill">
-              <span className="pill-dot"></span>
-              AI-POWERED LEARNING ASSISTANT
+              <span className="pill-dot" aria-hidden="true" />
+              <span>RAG-Powered Study Workspace</span>
             </div>
 
             <h1 className="hero-headline">
-              Study smarter.<br />
-              <span className="headline-highlight">Understand faster.</span>
+              Study smarter. Understand better. Achieve more.
             </h1>
 
             <p className="hero-subtext">
-              StudyMate AI helps you understand your study material,
-              create concise notes, practice concepts, and organize
-              your revision in one focused workspace.
+              Your personal AI study companion to understand documents, generate practice questions, create summaries, and improve your learning.
             </p>
 
             <div className="hero-cta-group">
@@ -36,83 +34,80 @@ export default function Hero({ onOpenApp }) {
                 className="btn-hero-primary"
                 onClick={onOpenApp}
               >
-                <span>Start Learning</span>
-                <span className="btn-arrow" aria-hidden="true">→</span>
+                <span>Get Started</span>
+                <IconArrowRight size={15} className="btn-arrow" />
               </button>
 
-              <button
-                type="button"
+              <a
+                href="#how-it-works"
                 className="btn-hero-secondary"
-                onClick={scrollToFeatures}
+                onClick={(e) => {
+                  e.preventDefault();
+                  scrollToHowItWorks();
+                }}
               >
-                Explore Features
-              </button>
+                How It Works
+              </a>
+            </div>
+
+            <div className="hero-trust-strip">
+              <div className="trust-item">
+                <IconCheck size={14} className="trust-check" />
+                <span>Grounded in your uploaded notes</span>
+              </div>
+              <div className="trust-item">
+                <IconCheck size={14} className="trust-check" />
+                <span>Page &amp; section source citations</span>
+              </div>
+              <div className="trust-item">
+                <IconCheck size={14} className="trust-check" />
+                <span>PDF, DOCX, TXT &amp; MD supported</span>
+              </div>
             </div>
           </div>
 
-          {/* Right Column: Realistic Static Product UI Preview */}
-          <div className="hero-preview-col">
+          {/* Right Column: Clean Linear-Inspired Product Preview */}
+          <div className="hero-preview-col" id="product-preview">
             <div className="hero-mockup-card">
               <div className="mockup-window-chrome">
                 <div className="window-dots" aria-hidden="true">
-                  <span className="dot dot-red"></span>
-                  <span className="dot dot-yellow"></span>
-                  <span className="dot dot-green"></span>
+                  <span className="dot dot-red" />
+                  <span className="dot dot-yellow" />
+                  <span className="dot dot-green" />
                 </div>
-                <span className="window-address-bar">studymate.ai/workspace</span>
-                <span className="window-session-tag">Active Session</span>
+                <span className="window-address-bar">StudyMate AI · Workspace</span>
+                <span className="window-session-tag">Document Scoped</span>
               </div>
 
-              <div className="mockup-header">
-                <div className="mockup-brand">
-                  <div className="mockup-logo">S</div>
-                  <div>
-                    <strong className="mockup-title">StudyMate AI</strong>
-                    <span className="mockup-subtitle">Active Study Session</span>
+              <div className="mockup-body-split">
+                <div className="mockup-mini-rail" aria-hidden="true">
+                  <div className="rail-item active"><IconMessageSquare size={14} /></div>
+                  <div className="rail-item"><IconFileText size={14} /></div>
+                  <div className="rail-item"><IconTarget size={14} /></div>
+                  <div className="rail-item"><IconTrendingUp size={14} /></div>
+                </div>
+
+                <div className="mockup-workspace-pane">
+                  <div className="mockup-doc-bar">
+                    <IconFileText size={13} />
+                    <span>lecture_notes.pdf</span>
+                    <span className="mockup-chip-lime">Indexed</span>
                   </div>
-                </div>
-                <div className="mockup-status">
-                  <span className="status-ping" aria-hidden="true"></span>
-                  ● Ready
-                </div>
-              </div>
 
-              <div className="mockup-query-bubble">
-                <span className="query-eyebrow">QUESTION</span>
-                <p className="query-text">What is a PHP variable?</p>
-              </div>
-
-              <div className="mockup-response-bubble">
-                <div className="response-header">
-                  <div className="response-tag">
-                    <span>AI Answer</span>
+                  <div className="mockup-qa-block">
+                    <div className="mockup-q-bubble">
+                      How does ChromaDB retrieve relevant passages?
+                    </div>
+                    <div className="mockup-a-bubble">
+                      <p>
+                        StudyMate embeds your query with <code>all-MiniLM-L6-v2</code> and retrieves the top matching chunks from ChromaDB before Gemini synthesizes a grounded answer.
+                      </p>
+                      <div className="mockup-citations-row">
+                        <span className="mockup-cite-pill">lecture_notes.pdf · Page 4</span>
+                        <span className="mockup-cite-pill">Page 7</span>
+                      </div>
+                    </div>
                   </div>
-                </div>
-
-                <p className="response-body">
-                  A variable in PHP is a named container used to store data.
-                  Variables begin with the <code>$</code> symbol, are dynamically
-                  typed at runtime, and follow case-sensitive naming conventions.
-                </p>
-
-                <div className="mockup-sources-area">
-                  <span className="sources-label">Sources:</span>
-                  <div className="sources-pills">
-                    <span className="source-pill">Page 12</span>
-                    <span className="source-pill">Page 18</span>
-                    <span className="source-pill">Page 21</span>
-                  </div>
-                </div>
-
-                <div className="mockup-action-bar">
-                  <span className="mockup-input-sim">Ask questions from your notes...</span>
-                  <button
-                    type="button"
-                    className="mockup-send-btn"
-                    onClick={onOpenApp}
-                  >
-                    Open StudyMate →
-                  </button>
                 </div>
               </div>
             </div>

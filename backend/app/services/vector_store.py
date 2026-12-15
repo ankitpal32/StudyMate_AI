@@ -1,7 +1,15 @@
+import os
 import chromadb
 from sentence_transformers import SentenceTransformer
-from pdf_processor import extract_text_from_pdf, create_chunks
+try:
+    from app.services.pdf_processor import extract_text_from_pdf, create_chunks
+except ImportError:
+    from pdf_processor import extract_text_from_pdf, create_chunks
 
+
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+CHROMA_PATH = os.path.join(BASE_DIR, "storage", "chroma_db")
+PDF_PATH = os.path.join(BASE_DIR, "data", "study.pdf")
 
 # 1. Load embedding model
 
@@ -13,7 +21,7 @@ model = SentenceTransformer(
 # 2. Connect to ChromaDB
 
 client = chromadb.PersistentClient(
-    path="./chroma_db"
+    path=CHROMA_PATH
 )
 
 collection = client.get_or_create_collection(
@@ -24,7 +32,7 @@ collection = client.get_or_create_collection(
 # 3. Read PDF
 
 pages = extract_text_from_pdf(
-    "data/study.pdf"
+    PDF_PATH
 )
 
 print("Pages extracted:", len(pages))

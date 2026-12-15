@@ -1,13 +1,10 @@
 import { useState, useEffect } from "react";
 import LandingNavbar from "../components/landing/LandingNavbar";
 import Hero from "../components/landing/Hero";
-import ValueStrip from "../components/landing/ValueStrip";
-import ProblemSection from "../components/landing/ProblemSection";
-import SolutionSection from "../components/landing/SolutionSection";
 import FeaturesSection from "../components/landing/FeaturesSection";
 import HowItWorks from "../components/landing/HowItWorks";
-import AIToolsSection from "../components/landing/AIToolsSection";
 import ProductShowcase from "../components/landing/ProductShowcase";
+import SolutionSection from "../components/landing/SolutionSection";
 import AboutSection from "../components/landing/AboutSection";
 import FAQ from "../components/landing/FAQ";
 import FinalCTA from "../components/landing/FinalCTA";
@@ -44,13 +41,10 @@ export default function LandingPage({ onOpenApp, onOpenPage }) {
       <LandingNavbar onOpenApp={onOpenApp} />
       <main id="main-content">
         <Hero onOpenApp={onOpenApp} />
-        <ValueStrip />
-        <ProblemSection />
-        <SolutionSection onOpenApp={onOpenApp} />
         <FeaturesSection onOpenPage={onOpenPage} />
         <HowItWorks />
-        <AIToolsSection onOpenPage={onOpenPage} />
-        <ProductShowcase onOpenApp={onOpenApp} onOpenPage={onOpenPage} />
+        <ProductShowcase onOpenPage={onOpenPage} />
+        <SolutionSection onOpenApp={onOpenApp} />
         <AboutSection />
         <FAQ />
         <FinalCTA onOpenApp={onOpenApp} />

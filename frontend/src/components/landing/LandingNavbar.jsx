@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { IconArrowRight } from "../ui/Icons";
 
 export default function LandingNavbar({ onOpenApp }) {
   const [scrolled, setScrolled] = useState(false);
@@ -57,53 +58,64 @@ export default function LandingNavbar({ onOpenApp }) {
     <header className={`landing-navbar ${scrolled ? "nav-scrolled" : ""}`}>
       <div className="landing-nav-container">
         {/* LEFT: Logo + Title */}
-        <div
+        <a
+          href="#top"
           className="landing-nav-brand"
-          onClick={() => scrollToSection("top")}
-          role="button"
-          tabIndex={0}
-          onKeyDown={(e) => {
-            if (e.key === "Enter" || e.key === " ") scrollToSection("top");
+          onClick={(e) => {
+            e.preventDefault();
+            scrollToSection("top");
           }}
-          aria-label="StudyMate Home"
+          aria-label="StudyMate AI Home"
         >
           <div className="landing-logo-icon">S</div>
           <div className="landing-brand-text">
             <span className="landing-brand-name">StudyMate AI</span>
-            <span className="landing-brand-sub">AI Learning Assistant</span>
+            <span className="landing-brand-sub">Learning Workspace</span>
           </div>
-        </div>
+        </a>
 
-        {/* CENTER: Navigation Links (Strictly Horizontal on Desktop) */}
+        {/* CENTER: Navigation Links */}
         <nav className="landing-nav-links" aria-label="Main Navigation">
-          <button
-            type="button"
+          <a
+            href="#features"
             className="landing-nav-link"
-            onClick={() => scrollToSection("features")}
+            onClick={(e) => {
+              e.preventDefault();
+              scrollToSection("features");
+            }}
           >
             Features
-          </button>
-          <button
-            type="button"
+          </a>
+          <a
+            href="#how-it-works"
             className="landing-nav-link"
-            onClick={() => scrollToSection("how-it-works")}
+            onClick={(e) => {
+              e.preventDefault();
+              scrollToSection("how-it-works");
+            }}
           >
-            How It Works
-          </button>
-          <button
-            type="button"
+            How it works
+          </a>
+          <a
+            href="#about"
             className="landing-nav-link"
-            onClick={() => scrollToSection("ai-tools")}
-          >
-            AI Tools
-          </button>
-          <button
-            type="button"
-            className="landing-nav-link"
-            onClick={() => scrollToSection("about")}
+            onClick={(e) => {
+              e.preventDefault();
+              scrollToSection("about");
+            }}
           >
             About
-          </button>
+          </a>
+          <a
+            href="#faq"
+            className="landing-nav-link"
+            onClick={(e) => {
+              e.preventDefault();
+              scrollToSection("faq");
+            }}
+          >
+            FAQ
+          </a>
         </nav>
 
         {/* RIGHT: Primary CTA & Mobile Toggle */}
@@ -112,10 +124,10 @@ export default function LandingNavbar({ onOpenApp }) {
             type="button"
             className="landing-cta-btn"
             onClick={handleOpenApp}
-            aria-label="Open StudyMate dashboard"
+            aria-label="Get Started with StudyMate AI"
           >
-            <span>Open StudyMate</span>
-            <span className="cta-arrow" aria-hidden="true">→</span>
+            <span>Get Started</span>
+            <IconArrowRight size={13} className="cta-arrow" />
           </button>
 
           {/* Clean Accessible Mobile Hamburger Button */}
@@ -126,14 +138,14 @@ export default function LandingNavbar({ onOpenApp }) {
             aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
             aria-expanded={mobileMenuOpen}
           >
-            <span className="hamburger-line line-1"></span>
-            <span className="hamburger-line line-2"></span>
-            <span className="hamburger-line line-3"></span>
+            <span className="hamburger-line line-1" />
+            <span className="hamburger-line line-2" />
+            <span className="hamburger-line line-3" />
           </button>
         </div>
       </div>
 
-      {/* MOBILE MENU DROPDOWN (Directly below navbar) */}
+      {/* MOBILE MENU DROPDOWN */}
       {mobileMenuOpen && (
         <div
           className="landing-mobile-overlay"
@@ -148,53 +160,56 @@ export default function LandingNavbar({ onOpenApp }) {
             aria-label="Mobile Navigation"
           >
             <div className="landing-mobile-links">
-              <button
-                type="button"
+              <a
+                href="#features"
                 className="landing-mobile-item"
-                onClick={() => scrollToSection("top")}
-              >
-                <span>Home</span>
-              </button>
-              <button
-                type="button"
-                className="landing-mobile-item"
-                onClick={() => scrollToSection("features")}
+                onClick={(e) => {
+                  e.preventDefault();
+                  scrollToSection("features");
+                }}
               >
                 <span>Features</span>
-              </button>
-              <button
-                type="button"
+              </a>
+              <a
+                href="#how-it-works"
                 className="landing-mobile-item"
-                onClick={() => scrollToSection("how-it-works")}
+                onClick={(e) => {
+                  e.preventDefault();
+                  scrollToSection("how-it-works");
+                }}
               >
-                <span>How It Works</span>
-              </button>
-              <button
-                type="button"
+                <span>How it works</span>
+              </a>
+              <a
+                href="#about"
                 className="landing-mobile-item"
-                onClick={() => scrollToSection("ai-tools")}
-              >
-                <span>AI Tools</span>
-              </button>
-              <button
-                type="button"
-                className="landing-mobile-item"
-                onClick={() => scrollToSection("about")}
+                onClick={(e) => {
+                  e.preventDefault();
+                  scrollToSection("about");
+                }}
               >
                 <span>About</span>
-              </button>
+              </a>
+              <a
+                href="#faq"
+                className="landing-mobile-item"
+                onClick={(e) => {
+                  e.preventDefault();
+                  scrollToSection("faq");
+                }}
+              >
+                <span>FAQ</span>
+              </a>
             </div>
 
-            <div className="landing-mobile-divider"></div>
-
-            <div className="landing-mobile-footer">
+            <div className="landing-mobile-actions">
               <button
                 type="button"
                 className="landing-mobile-cta"
                 onClick={handleOpenApp}
               >
-                <span>Open StudyMate</span>
-                <span className="cta-arrow" aria-hidden="true">→</span>
+                <span>Get Started</span>
+                <IconArrowRight size={14} />
               </button>
             </div>
           </div>

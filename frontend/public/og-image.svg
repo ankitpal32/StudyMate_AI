@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f1115"/>
+      <stop offset="100%" stop-color="#181b20"/>
+    </linearGradient>
+    <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#d9ff3f"/>
+      <stop offset="100%" stop-color="#b4f020"/>
+    </linearGradient>
+    <filter id="cardShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="16" stdDeviation="24" flood-color="#000000" flood-opacity="0.4"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="630" fill="url(#bgGrad)"/>
+
+  <!-- Subtle Grid Accent -->
+  <g opacity="0.06" stroke="#ffffff" stroke-width="1">
+    <line x1="120" y1="0" x2="120" y2="630"/>
+    <line x1="240" y1="0" x2="240" y2="630"/>
+    <line x1="360" y1="0" x2="360" y2="630"/>
+    <line x1="480" y1="0" x2="480" y2="630"/>
+    <line x1="600" y1="0" x2="600" y2="630"/>
+    <line x1="720" y1="0" x2="720" y2="630"/>
+    <line x1="840" y1="0" x2="840" y2="630"/>
+    <line x1="960" y1="0" x2="960" y2="630"/>
+    <line x1="1080" y1="0" x2="1080" y2="630"/>
+    <line x1="0" y1="105" x2="1200" y2="105"/>
+    <line x1="0" y1="210" x2="1200" y2="210"/>
+    <line x1="0" y1="315" x2="1200" y2="315"/>
+    <line x1="0" y1="420" x2="1200" y2="420"/>
+    <line x1="0" y1="525" x2="1200" y2="525"/>
+  </g>
+
+  <!-- Content Container -->
+  <g transform="translate(100, 100)">
+    <!-- Brand Badge -->
+    <g transform="translate(0, 0)">
+      <rect width="52" height="52" rx="12" fill="#d9ff3f"/>
+      <text x="26" y="38" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, sans-serif" font-size="32" font-weight="900" fill="#171717" text-anchor="middle">S</text>
+      <text x="70" y="36" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, sans-serif" font-size="28" font-weight="800" fill="#ffffff">StudyMate AI</text>
+      <rect x="250" y="16" width="130" height="26" rx="13" fill="#242931"/>
+      <text x="315" y="33" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="700" fill="#d9ff3f" text-anchor="middle" letter-spacing="1">RAG WORKSPACE</text>
+    </g>
+
+    <!-- Main Headline -->
+    <text x="0" y="140" font-family="-apple-system, BlinkMacSystemFont, 'Plus Jakarta Sans', 'Inter', sans-serif" font-size="52" font-weight="800" fill="#ffffff" letter-spacing="-1">
+      Turn your study notes into
+    </text>
+    <text x="0" y="205" font-family="-apple-system, BlinkMacSystemFont, 'Plus Jakarta Sans', 'Inter', sans-serif" font-size="52" font-weight="800" fill="#d9ff3f" letter-spacing="-1">
+      a grounded AI study space.
+    </text>
+
+    <!-- Subtitle -->
+    <text x="0" y="275" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="22" font-weight="400" fill="#9ca3af">
+      Ask questions, synthesize notes, practice MCQs, and track weak topics
+    </text>
+    <text x="0" y="308" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="22" font-weight="400" fill="#9ca3af">
+      grounded directly in your uploaded course materials.
+    </text>
+
+    <!-- Feature Tags -->
+    <g transform="translate(0, 360)">
+      <!-- Tag 1 -->
+      <rect x="0" y="0" width="220" height="42" rx="8" fill="#1f242d" stroke="#2e3541" stroke-width="1"/>
+      <text x="20" y="26" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="15" font-weight="600" fill="#e5e7eb">📄 Document Grounding</text>
+
+      <!-- Tag 2 -->
+      <rect x="235" y="0" width="190" height="42" rx="8" fill="#1f242d" stroke="#2e3541" stroke-width="1"/>
+      <text x="255" y="26" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="15" font-weight="600" fill="#e5e7eb">🎯 5-Question MCQs</text>
+
+      <!-- Tag 3 -->
+      <rect x="440" y="0" width="180" height="42" rx="8" fill="#1f242d" stroke="#2e3541" stroke-width="1"/>
+      <text x="460" y="26" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="15" font-weight="600" fill="#e5e7eb">📑 Page Citations</text>
+
+      <!-- Tag 4 -->
+      <rect x="635" y="0" width="180" height="42" rx="8" fill="#1f242d" stroke="#2e3541" stroke-width="1"/>
+      <text x="655" y="26" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="15" font-weight="600" fill="#e5e7eb">⚡ 7-Day Roadmaps</text>
+    </g>
+  </g>
+</svg>

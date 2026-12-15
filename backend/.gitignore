@@ -16,4 +16,5 @@ __pycache__/
 !.env.example
 
 # Vector Database (Local embeddings store)
-chroma_db/
+storage/chroma_db/
+**/chroma_db/
